@@ -1,3 +1,5 @@
+*This README provides an AI Generated summary of folders*
+
 # Math Concepts
 
 A personal collection of small math experiments, written by hand to learn how they work.
