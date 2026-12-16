@@ -20,29 +20,3 @@ Values between `0` and `1` are raised to the exponents `1` through `7`, with one
 - [`plot.png`](Attenuation%20Function/plot.png): the generated chart
 
 ![Attenuation curves for exponents 1 to 7](Attenuation%20Function/plot.png)
-
-## Folder layout
-
-```
-math-concepts/
-├── README.md
-└── <Concept Name>/
-    ├── <notebook>.ipynb   # explanation + code
-    └── plot.png           # chart saved by the notebook
-```
-
-## Running the notebooks
-
-Requires Python 3 and a few packages:
-
-```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-
-pip install matplotlib ipykernel
-```
-
-Then open any notebook in VS Code or Jupyter and select the `.venv` kernel.
