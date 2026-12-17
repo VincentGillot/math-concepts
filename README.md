@@ -13,6 +13,7 @@ Each concept has its own folder with a Jupyter notebook that explains the idea a
 | [Attenuation Function](Attenuation%20Function/) | $f(x) = x^n$ | How raising a value between 0 and 1 to a growing exponent makes it shrink progressively, and how the exponent controls how sharp that change is. |
 | [Softmax](Softmax/) | $P_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$ | How a vector of raw scores, negative or on any scale, turns into probabilities between 0 and 1 that add up to 1, and how temperature makes that distribution sharper or flatter. |
 | [Exponential Moving Average](Exponential%20Moving%20Average/) | $EMA_t = \alpha X_t + (1-\alpha)EMA_{t-1}$ | How to smooth a noisy sequence of numbers so trends are easier to see, and how the smoothing factor $\alpha$ controls how closely the average follows the raw data. |
+| [Derivatives](Derivatives/) | $f'(x) = \lim_{h\to 0} \frac{f(x+h) - f(x)}{h}$ | How fast a function's output changes as its input changes, computed numerically with a tiny step $h$, plus the shortcut rules for finding derivatives by hand. |
 
 <!-- Add a new row above for each new concept folder. -->
 
@@ -72,3 +73,35 @@ The notebook smooths a short noisy series with $\alpha = 0.3$. The blue line is 
 - [`ema_plot.png`](Exponential%20Moving%20Average/ema_plot.png): the generated chart
 
 ![Raw data and its exponential moving average with alpha 0.3](Exponential%20Moving%20Average/ema_plot.png)
+
+### Derivatives
+
+A derivative is the slope of a function at a single point. Take the slope between a point $x$ and a second point a small step $h$ further along, then shrink $h$ toward 0. What's left is the instantaneous rate of change.
+
+$$
+f'(x) = \lim_{h\to 0} \frac{f(x+h) - f(x)}{h}
+$$
+
+The notebook works through two examples:
+
+1. $f(x) = x^2$, whose derivative $f'(x) = 2x$ comes straight from the power rule.
+2. $f(x) = \frac{x^3 + e}{\alpha}$ with $\alpha = 0.4$, whose derivative is approximated in code with the limit formula and $h = 0.0001$.
+
+It then goes through the shortcut rules, each with worked examples:
+
+| Rule | Formula | Example |
+| --- | --- | --- |
+| Identity | $(x)' = 1$ | $x \Rightarrow 1$ |
+| Power | $(x^n)' = n x^{n-1}$ | $x^3 \Rightarrow 3x^2$ |
+| Constant | $(c)' = 0$ | $x^3 + 3 \Rightarrow 3x^2$ |
+| Sum | $(f + g)' = f' + g'$ | $x^2 + x \Rightarrow 2x + 1$ |
+| Difference | $(f - g)' = f' - g'$ | $x^2 - x \Rightarrow 2x - 1$ |
+| Constant multiple | $(c \cdot f)' = c \cdot f'$ | $3x^2 \Rightarrow 6x$ |
+| Product | $(f \cdot g)' = f'g + fg'$ | $x^3 \cdot x^2 \Rightarrow 3x^4 + 2x^4 = 5x^4$ |
+| Quotient | $\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$ | $\frac{x^2}{x+1} \Rightarrow \frac{x^2 + 2x}{(x+1)^2}$ |
+| Chain | $f(g(x))' = f'(g(x)) \cdot g'(x)$ | $(x^2 + 1)^3 \Rightarrow 6x(x^2 + 1)^2$ |
+
+- [`derivatives.ipynb`](Derivatives/derivatives.ipynb): explanation, examples and rules
+- [`function_and_derivative.png`](Derivatives/function_and_derivative.png): the generated chart for the second example
+
+![The function (x³ + e) / 0.4 and its derivative](Derivatives/function_and_derivative.png)
